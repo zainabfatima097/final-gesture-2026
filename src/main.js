@@ -3,6 +3,7 @@ import { startHandTracking } from './vision/handTracking.js';
 import { HandEffects } from './effects/handEffects.js';
 import { CameraFx } from './effects/cameraFx.js';
 import { FinalCelebration } from './effects/finalCelebration.js';
+import { FaceMask } from './effects/faceMask.js';
 import gsap from 'gsap';
 
 const CHALLENGES = [
@@ -67,6 +68,7 @@ const CHALLENGES = [
 document.querySelector('#app').innerHTML = `
 <main class="screen" id="screen">
     <video id="webcam" autoplay playsinline muted></video>
+    <canvas id="faceMaskCanvas"></canvas>
     <canvas id="handCanvas"></canvas>
     <canvas id="fxCanvas"></canvas>
 
@@ -206,6 +208,13 @@ document.querySelector('#app').innerHTML = `
     <!-- SUBTLE NEXT GESTURE REMINDER -->
     <div class="next-gesture-hint hidden" id="nextGestureHint"></div>
 
+    <!-- FACE PRIVACY MASK TOGGLE BAR -->
+    <div class="face-mask-bar hidden" id="faceMaskBar" role="group" aria-label="Face privacy mask">
+        <button type="button" class="face-mask-btn active" data-mask="none">FACE: OFF</button>
+        <button type="button" class="face-mask-btn" data-mask="spiderman">MASK: SPIDER</button>
+        <button type="button" class="face-mask-btn" data-mask="flower">MASK: FLOWER</button>
+    </div>
+
     <!-- FLOATING GESTURE TEXT (NO DIALOG BOX, CLEARS WHEN GESTURE DROPS) -->
     <div class="gesture-banner" id="gestureBanner">
         <div class="gesture-banner-title" id="bannerTitle"></div>
@@ -235,6 +244,7 @@ document.querySelector('#app').innerHTML = `
 `;
 
 const video = document.querySelector('#webcam');
+const faceMaskCanvas = document.querySelector('#faceMaskCanvas');
 const handCanvas = document.querySelector('#handCanvas');
 const fxCanvas = document.querySelector('#fxCanvas');
 const introScreen = document.querySelector('#introScreen');
@@ -259,12 +269,15 @@ const hudMode = document.querySelector('#hudMode');
 const hudTimestamp = document.querySelector('#hudTimestamp');
 const cameraBody = document.querySelector('#cameraBody');
 const sideTrackingBox = document.querySelector('#sideTrackingBox');
+const faceMaskBar = document.querySelector('#faceMaskBar');
+const faceMaskButtons = document.querySelectorAll('.face-mask-btn');
 
 let currentIndex = 0;
 let trackingStarted = false;
 let cameraStream = null;
 let handEffects = null;
 let cameraFx = null;
+let faceMask = null;
 let holdFrames = 0;
 const REQUIRED_HOLD_FRAMES = 16;
 let completed = false;
@@ -552,6 +565,7 @@ document.querySelector('#startBtn').addEventListener('click', async () => {
 
         handEffects = new HandEffects(fxCanvas);
         cameraFx = new CameraFx();
+        faceMask = new FaceMask(video, faceMaskCanvas);
 
         document.querySelector('#screen').classList.add('camera-on');
         introScreen.classList.add('hidden');
@@ -563,6 +577,7 @@ document.querySelector('#startBtn').addEventListener('click', async () => {
         hudTimestamp.classList.remove('hidden');
         cameraBody.classList.remove('hidden');
         sideTrackingBox.classList.remove('hidden');
+        faceMaskBar.classList.remove('hidden');
         updateNextGestureHint();
         nextGestureHint.classList.remove('hidden');
 
@@ -572,6 +587,7 @@ document.querySelector('#startBtn').addEventListener('click', async () => {
             const now = performance.now();
             const delta = Math.min(50, now - lastFxTime);
             lastFxTime = now;
+            if (faceMask) faceMask.update(now);
             if (handEffects) handEffects.update(delta);
             if (cameraFx) cameraFx.update(delta);
         }
@@ -588,6 +604,8 @@ document.querySelector('#startBtn').addEventListener('click', async () => {
 
         await startHandTracking(video, handCanvas, handleFrame);
         trackingStarted = true;
+        // Preload face detector in the background so toggling a mask feels instant
+        faceMask.ensureDetector();
     } catch (err) {
         console.error(err);
         startBtn.disabled = false;
@@ -598,6 +616,14 @@ document.querySelector('#startBtn').addEventListener('click', async () => {
 
 document.querySelector('#replayBtn').addEventListener('click', () => {
     window.location.reload();
+});
+
+faceMaskButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const mode = btn.dataset.mask || 'none';
+        faceMaskButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        if (faceMask) faceMask.setMode(mode);
+    });
 });
 
 window.addEventListener('beforeunload', () => {
