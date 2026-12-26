@@ -11,7 +11,6 @@ export function recognizeGesture(hand) {
 
     const thumbTip = hand[4];
     const indexTip = hand[8];
-    const middleTip = hand[12];
 
     const palm = dist(hand[0], hand[9]) || 0.01;
 
@@ -23,16 +22,11 @@ export function recognizeGesture(hand) {
     const count = [index, middle, ring, pinky].filter(Boolean).length;
 
     const thumbIndexGap = dist(thumbTip, indexTip);
-    const thumbMiddleGap = dist(thumbTip, middleTip);
     const pinchIndexThumb = thumbIndexGap < palm * 0.36;
 
     if (count === 4) return "OPEN_PALM";
 
     if (pinchIndexThumb && middle && ring && pinky) return "CHEF_KISS";
-
-    if (pinchIndexThumb && !ring && !pinky && thumbMiddleGap < palm * 0.58) {
-        return "FINGER_HEART";
-    }
 
     if (pinchIndexThumb && !middle && !ring && !pinky) return "PINCH";
 

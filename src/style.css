@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Press+Start+2P&family=Quicksand:wght@600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap');
 
 :root {
     --bg: #0a0a0c;
@@ -87,33 +87,6 @@ body {
     pointer-events: none;
     transform: rotate(-10deg);
     filter: drop-shadow(0 5px 8px rgba(0,0,0,0.42));
-}
-
-/* Small pink stars on bottom-left bezel */
-.bezel-stars {
-    position: absolute;
-    bottom: 2px;
-    left: 68px;
-    display: flex;
-    gap: 12px;
-    font-size: 15px;
-    color: #ff8fb3;
-    text-shadow: 0 1px 0 #fff, 0 0 8px rgba(255, 107, 157, 0.7);
-    pointer-events: none;
-    z-index: 22;
-}
-
-/* Camera brand label on top-left of LCD bezel */
-.lcd-brand-label {
-    position: absolute;
-    top: 2px;
-    left: 74px;
-    font-family: var(--font-pixel);
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #3b3e45;
-    pointer-events: none;
-    z-index: 22;
 }
 
 /* Right side digicam hardware controls (minimal decoration tucked in bezel margin) */
@@ -625,15 +598,16 @@ body {
     left: 50%;
     transform: translateX(-50%);
     z-index: 15;
-    padding: 7px 16px;
+    padding: 8px 18px;
     border-radius: 999px;
     border: 1px solid rgba(255, 179, 199, 0.48);
     background: rgba(20, 8, 16, 0.55);
     backdrop-filter: blur(4px);
-    font-family: var(--font-pixel);
-    font-size: clamp(8px, 0.95vw, 10px);
+    font-family: 'Quicksand', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(13px, 1.25vw, 15px);
     line-height: 1.4;
-    letter-spacing: 1px;
+    letter-spacing: 0.4px;
     color: var(--pink-soft);
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
     white-space: nowrap;
@@ -713,13 +687,14 @@ body {
 }
 
 .double-pinch-note {
-    font-family: var(--font-pixel);
-    font-size: clamp(8px, 1vw, 10px);
-    line-height: 1.5;
+    font-family: 'Quicksand', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(13px, 1.3vw, 16px);
+    line-height: 1.45;
     color: var(--pink-soft);
-    letter-spacing: 0.8px;
+    letter-spacing: 0.35px;
     margin-bottom: 14px;
-    padding: 9px 18px;
+    padding: 10px 20px;
     border: 1.5px solid var(--pink);
     border-radius: 999px;
     background: rgba(42, 12, 28, 0.88);

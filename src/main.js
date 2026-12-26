@@ -48,14 +48,6 @@ const CHALLENGES = [
         quote: '“The memories? Immaculate.”'
     },
     {
-        id: 'FINGER_HEART',
-        emoji: '🫰',
-        title: 'FINGER HEART',
-        hint: 'pinch thumb + index + middle',
-        bannerTitle: 'LOVE SENT 🫰',
-        quote: '“Sending love to everyone who made it.”'
-    },
-    {
         id: 'OPEN_PALM',
         emoji: '✋',
         title: 'TALK TO MY HAND',
@@ -183,8 +175,6 @@ document.querySelector('#app').innerHTML = `
                 <path d="M51 58 C56 61, 64 61, 69 58" fill="none" stroke="#b52d62" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
             </g>
         </svg>
-        <div class="lcd-brand-label">Canon</div>
-        <div class="bezel-stars">★ ★ ★</div>
         <div class="cam-controls">
             <div class="cam-shutter-top"></div>
             <div class="cam-sensor-dot"></div>

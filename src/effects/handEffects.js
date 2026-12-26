@@ -113,10 +113,6 @@ export class HandEffects {
                 this.spawnCrack(x, y);
                 this.spawnRingText(x, y, 'IMMACULATE 👌', '#ffffff');
                 break;
-            case 'FINGER_HEART':
-                this.spawnHearts(x, y);
-                this.spawnRingText(x, y, 'LOVE SENT 🫰', '#ff6b9d');
-                break;
             case 'OPEN_PALM':
                 this.spawnShockwave(x, y);
                 this.spawnRingText(x, y, 'NEGATIVITY OUT ✋', '#00e5ff');
