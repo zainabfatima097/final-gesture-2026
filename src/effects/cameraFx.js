@@ -17,11 +17,20 @@ export class CameraFx {
         }
     }
 
+    clearCrack() {
+        this.cracked = false;
+        const lensEl = document.querySelector('.lens-crack');
+        if (lensEl) {
+            lensEl.classList.remove('cracked');
+            lensEl.classList.add('hidden');
+        }
+    }
+
     update(deltaMs) {
         if (this.flash > 0) {
             this.flash = Math.max(0, this.flash - deltaMs * 0.003);
             const flashEl = document.querySelector('.cam-flash');
-            if (flashEl) flashEl.style.opacity = String(this.flash * 0.7);
+            if (flashEl) flashEl.style.opacity = String(this.flash * 0.65);
         }
     }
 }

@@ -21,16 +21,12 @@ export async function startHandTracking(video, canvas, onUpdate) {
     const handLandmarker = await HandLandmarker.createFromOptions(vision, {
         baseOptions: { modelAssetPath: MODEL_URL, delegate: "GPU" },
         runningMode: "VIDEO",
-        numHands: 1
+        numHands: 2
     });
 
     const ctx = canvas.getContext("2d");
     let lastVideoTime = -1;
     let prev = performance.now();
-
-    let swipeHistory = [];
-    let lastSwipeTime = 0;
-    const SWIPE_COOLDOWN = 1000;
 
     function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -79,27 +75,6 @@ export async function startHandTracking(video, canvas, onUpdate) {
         ctx.shadowBlur = 0;
     }
 
-    function detectSwipe(palmX, palmY, now) {
-        swipeHistory.push({ x: palmX, y: palmY, time: now });
-        swipeHistory = swipeHistory.filter(pt => now - pt.time < 240);
-
-        if (swipeHistory.length < 3) return null;
-        if (now - lastSwipeTime < SWIPE_COOLDOWN) return null;
-
-        const oldest = swipeHistory[0];
-        const newest = swipeHistory[swipeHistory.length - 1];
-
-        const dx = newest.x - oldest.x;
-        const dy = Math.abs(newest.y - oldest.y);
-
-        if (Math.abs(dx) > 0.10 && dy < 0.14) {
-            lastSwipeTime = now;
-            swipeHistory = [];
-            return dx > 0 ? "SWIPE_RIGHT" : "SWIPE_LEFT";
-        }
-        return null;
-    }
-
     function loop() {
         if (video.readyState >= 2 && video.currentTime !== lastVideoTime) {
             lastVideoTime = video.currentTime;
@@ -112,21 +87,24 @@ export async function startHandTracking(video, canvas, onUpdate) {
             prev = now;
 
             if (hands.length > 0) {
+                hands.forEach(drawHand);
                 const hand = hands[0];
-                drawHand(hand);
+                const gesture = recognizeGesture(hand);
+                const doublePinch =
+                    hands.length >= 2 &&
+                    gesture === "PINCH" &&
+                    recognizeGesture(hands[1]) === "PINCH";
                 const pos = getHandPosition(hand);
-                const swipe = detectSwipe(pos.x, pos.y, now);
 
                 onUpdate({
                     detected: true,
-                    gesture: recognizeGesture(hand),
+                    gesture,
                     position: pos,
-                    swipe,
-                    fps
+                    fps,
+                    doublePinch
                 });
             } else {
-                swipeHistory = [];
-                onUpdate({ detected: false, gesture: "NONE", position: null, swipe: null, fps });
+                onUpdate({ detected: false, gesture: "NONE", position: null, fps, doublePinch: false });
             }
         }
         requestAnimationFrame(loop);

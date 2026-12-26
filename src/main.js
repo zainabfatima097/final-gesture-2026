@@ -10,42 +10,56 @@ const CHALLENGES = [
         id: 'PINCH',
         emoji: '🤏',
         title: 'CLOCK IT',
+        hint: 'pinch thumb + index',
+        bannerTitle: 'YOU CLOCKED THIS YEAR',
         quote: '“We saw everything that happened in 2026.”'
     },
     {
         id: 'L_SIGN',
         emoji: '🤟',
         title: 'L SIGN',
+        hint: 'thumb + index up',
+        bannerTitle: 'YOU LOST!',
         quote: '“Some decisions were questionable.”'
     },
     {
         id: 'W_SIGN',
         emoji: '🖐️',
         title: 'W SIGN',
+        hint: '3 fingers up',
+        bannerTitle: 'W WINNER!',
         quote: '“But we still collected our wins.”'
     },
     {
         id: 'TEA_SPILL',
         emoji: '☕',
         title: 'TEA SPILL',
+        hint: 'index + pinky up',
+        bannerTitle: 'TEA SPILLED ☕',
         quote: '“And the tea? We are taking it into 2027.”'
     },
     {
         id: 'CHEF_KISS',
         emoji: '👌',
         title: 'CHEF’S KISS',
+        hint: 'pinch + 3 fingers up',
+        bannerTitle: 'IMMACULATE MEMORIES',
         quote: '“The memories? Immaculate.”'
     },
     {
         id: 'FINGER_HEART',
         emoji: '🫰',
         title: 'FINGER HEART',
+        hint: 'pinch thumb + index + middle',
+        bannerTitle: 'LOVE SENT 🫰',
         quote: '“Sending love to everyone who made it.”'
     },
     {
         id: 'OPEN_PALM',
         emoji: '✋',
         title: 'TALK TO MY HAND',
+        hint: 'all 5 fingers open',
+        bannerTitle: 'NEGATIVITY LEFT BEHIND',
         quote: '“And all the negativity? LEAVE IT HERE.”'
     }
 ];
@@ -64,13 +78,14 @@ document.querySelector('#app').innerHTML = `
     <div class="corner-tr hidden" id="cornerTR"></div>
     <div class="corner-bl hidden" id="cornerBL"></div>
 
+    <!-- ORIGINAL CAMERA TOP HUD + PRESS START 2P HEARTS -->
     <header class="cam-top-hud hidden" id="camHud">
         <div class="rec-indicator">
             <span class="rec-dot"></span> REC
         </div>
         <div class="progress-dots" id="dots"></div>
         <div class="battery">
-            <span style="font-size:14px;">100%</span>
+            <span style="font-size:16px;">100%</span>
             <div class="battery-shell"><div class="battery-fill"></div></div>
         </div>
     </header>
@@ -78,30 +93,140 @@ document.querySelector('#app').innerHTML = `
     <div class="hud-mode hidden" id="hudMode">MODE: 2027 PREP</div>
     <div class="hud-timestamp hidden" id="hudTimestamp">DEC 31 2026  23:59:59</div>
 
+    <!-- RETRO DIGICAM FRAME AROUND DESKTOP SCREEN -->
+    <div class="camera-body hidden" id="cameraBody">
+        <div class="camera-bezel"></div>
+        <svg class="ribbon-bow" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+                <linearGradient id="bowLoopL" x1="15%" y1="10%" x2="88%" y2="92%">
+                    <stop offset="0%" stop-color="#ffe4ee"/>
+                    <stop offset="32%" stop-color="#ffb3ce"/>
+                    <stop offset="72%" stop-color="#ff78a8"/>
+                    <stop offset="100%" stop-color="#d8437a"/>
+                </linearGradient>
+                <linearGradient id="bowLoopR" x1="85%" y1="10%" x2="12%" y2="92%">
+                    <stop offset="0%" stop-color="#ffe4ee"/>
+                    <stop offset="32%" stop-color="#ffb3ce"/>
+                    <stop offset="72%" stop-color="#ff78a8"/>
+                    <stop offset="100%" stop-color="#d8437a"/>
+                </linearGradient>
+                <linearGradient id="bowInnerShade" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#b52d62"/>
+                    <stop offset="55%" stop-color="#e4578c"/>
+                    <stop offset="100%" stop-color="#ff99bd"/>
+                </linearGradient>
+                <linearGradient id="bowTailL" x1="70%" y1="0%" x2="18%" y2="100%">
+                    <stop offset="0%" stop-color="#e04f86"/>
+                    <stop offset="35%" stop-color="#ff92b9"/>
+                    <stop offset="70%" stop-color="#ffd0e2"/>
+                    <stop offset="100%" stop-color="#ff8ab4"/>
+                </linearGradient>
+                <linearGradient id="bowTailR" x1="30%" y1="0%" x2="82%" y2="100%">
+                    <stop offset="0%" stop-color="#e04f86"/>
+                    <stop offset="35%" stop-color="#ff92b9"/>
+                    <stop offset="70%" stop-color="#ffd0e2"/>
+                    <stop offset="100%" stop-color="#ff8ab4"/>
+                </linearGradient>
+                <radialGradient id="bowKnotGrad" cx="42%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#fff0f6"/>
+                    <stop offset="40%" stop-color="#ffb6d0"/>
+                    <stop offset="80%" stop-color="#f26699"/>
+                    <stop offset="100%" stop-color="#be3066"/>
+                </radialGradient>
+                <linearGradient id="bowSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+                    <stop offset="60%" stop-color="#ffffff" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+                <filter id="bowSoftShadow" x="-15%" y="-15%" width="130%" height="135%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#5e0d2e" flood-opacity="0.38"/>
+                </filter>
+            </defs>
+
+            <g filter="url(#bowSoftShadow)">
+                <!-- Hanging satin tails with V-cut ends -->
+                <path d="M53 56 C44 68, 30 85, 22 103 L38 97 L43 111 C50 93, 55 76, 59 60 Z" fill="url(#bowTailL)" stroke="#d94e82" stroke-width="0.9"/>
+                <path d="M67 56 C76 68, 90 85, 98 103 L82 97 L77 111 C70 93, 65 76, 61 60 Z" fill="url(#bowTailR)" stroke="#d94e82" stroke-width="0.9"/>
+                <!-- Tail sheen creases -->
+                <path d="M54 61 C47 73, 38 87, 31 99" fill="none" stroke="#ffeef4" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+                <path d="M66 61 C73 73, 82 87, 89 99" fill="none" stroke="#ffeef4" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+                <path d="M57 62 C52 75, 45 90, 41 102" fill="none" stroke="#c8386e" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+                <path d="M63 62 C68 75, 75 90, 79 102" fill="none" stroke="#c8386e" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+
+                <!-- Inner back folds of loops for 3D depth -->
+                <path d="M57 50 C40 28, 18 22, 16 38 C14 52, 34 59, 57 55 Z" fill="url(#bowInnerShade)"/>
+                <path d="M63 50 C80 28, 102 22, 104 38 C106 52, 86 59, 63 55 Z" fill="url(#bowInnerShade)"/>
+
+                <!-- Plump left & right satin loops -->
+                <path d="M57 49 C46 21, 14 14, 9 36 C5 55, 29 66, 56 58 Z" fill="url(#bowLoopL)" stroke="#e05689" stroke-width="0.9"/>
+                <path d="M63 49 C74 21, 106 14, 111 36 C115 55, 91 66, 64 58 Z" fill="url(#bowLoopR)" stroke="#e05689" stroke-width="0.9"/>
+
+                <!-- Lower plump puff fold inside loops -->
+                <path d="M55 54 C37 56, 17 51, 14 38 C17 55, 36 62, 56 57 Z" fill="#c7356b" opacity="0.45"/>
+                <path d="M65 54 C83 56, 103 51, 106 38 C103 55, 84 62, 64 57 Z" fill="#c7356b" opacity="0.45"/>
+
+                <!-- Glossy satin highlights on upper loop arcs -->
+                <path d="M50 42 C41 25, 21 20, 15 32 C22 25, 38 29, 49 44 Z" fill="url(#bowSheen)"/>
+                <path d="M70 42 C79 25, 99 20, 105 32 C98 25, 82 29, 71 44 Z" fill="url(#bowSheen)"/>
+
+                <!-- Subtle fabric pinch pleats radiating from knot -->
+                <path d="M54 50 C44 43, 33 40, 24 41" fill="none" stroke="#c8386e" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+                <path d="M54 54 C43 52, 33 52, 23 50" fill="none" stroke="#ffeef4" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+                <path d="M66 50 C76 43, 87 40, 96 41" fill="none" stroke="#c8386e" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+                <path d="M66 54 C77 52, 87 52, 97 50" fill="none" stroke="#ffeef4" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+
+                <!-- Puffy wrapped center knot -->
+                <path d="M51 44 C51 39, 69 39, 69 44 L71 58 C71 64, 49 64, 49 58 Z" fill="url(#bowKnotGrad)" stroke="#d94d80" stroke-width="0.9"/>
+                <path d="M52 46 C56 42, 64 42, 68 46" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.68"/>
+                <path d="M51 58 C56 61, 64 61, 69 58" fill="none" stroke="#b52d62" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+            </g>
+        </svg>
+        <div class="lcd-brand-label">Canon</div>
+        <div class="bezel-stars">★ ★ ★</div>
+        <div class="cam-controls">
+            <div class="cam-shutter-top"></div>
+            <div class="cam-sensor-dot"></div>
+            <div class="cam-dial"></div>
+            <div class="cam-mini-btn"></div>
+        </div>
+    </div>
+
+    <!-- ATTACHED RIGHT-SIDE TRACKING BOX (EXACTLY AS SCREENSHOT) -->
+    <aside class="side-tracking-box hidden" id="sideTrackingBox">
+        <div class="side-box-label">TRACKING SYSTEM</div>
+        <div class="side-box-value" id="sideTracking">ACTIVE</div>
+        <div class="side-box-divider"></div>
+        <div class="side-box-label">CURRENT GESTURE</div>
+        <div class="side-box-value" id="sideGesture">NONE</div>
+        <div class="side-box-divider"></div>
+        <div class="side-box-label">SETTLED 2026</div>
+        <div class="side-box-hearts" id="sideHearts"></div>
+    </aside>
+
+    <!-- SUBTLE NEXT GESTURE REMINDER -->
+    <div class="next-gesture-hint hidden" id="nextGestureHint"></div>
+
+    <!-- FLOATING GESTURE TEXT (NO DIALOG BOX, CLEARS WHEN GESTURE DROPS) -->
+    <div class="gesture-banner" id="gestureBanner">
+        <div class="gesture-banner-title" id="bannerTitle"></div>
+        <div class="gesture-banner-quote" id="bannerQuote"></div>
+    </div>
+
+    <!-- INTRO -->
     <section class="intro" id="introScreen">
         <h1>Before we enter <span>2027</span>,<br/>let's settle a few things.</h1>
-        <p>THE FINAL GESTURE - 2026.</p>
+        <p>THE FINAL GESTURE - 2026</p>
         <button id="startBtn" class="btn">START RECORDING</button>
         <div id="errorMsg" style="color:#ff6b9d;margin-top:14px;font-size:16px;"></div>
     </section>
 
-    <section class="retro-dialog hidden" id="challengeBox">
-        <div class="dialog-emoji" id="dialogEmoji">🤏</div>
-        <div class="dialog-body">
-            <div class="dialog-step" id="dialogStep">GESTURE 1 / 7</div>
-            <div class="dialog-title" id="dialogTitle">CLOCK IT</div>
-            <div class="dialog-quote" id="dialogQuote"></div>
-            <div class="dialog-status" id="dialogStatus">SHOW YOUR HAND</div>
-            <div class="dialog-note">♥ COMPLETE GESTURE TO UNLOCK NEXT</div>
-        </div>
-    </section>
-
+    <!-- FINAL 2027 SCREEN -->
     <section class="final-screen hidden" id="finalScreen">
-        <div class="final-welcome-tag">YOU MADE IT · WELCOME TO 2027 ✨</div>
+        <div class="double-pinch-note" id="doublePinchNote">💖 ngl, clock it with both hands is my fav gesture of all ✨</div>
+        <div class="final-welcome-tag">WELCOME TO 2027 ✨</div>
         <div class="final-quote-slide">
             <div id="wavyQuoteMount"></div>
         </div>
-        <div class="final-pinch-hint" id="finalPinchHint">🤏 PINCH FINGERS TO DROP CRYSTALS & SPRINKLES</div>
         <div class="final-actions">
             <button id="replayBtn" class="btn" type="button">RECORD AGAIN</button>
         </div>
@@ -113,22 +238,27 @@ const video = document.querySelector('#webcam');
 const handCanvas = document.querySelector('#handCanvas');
 const fxCanvas = document.querySelector('#fxCanvas');
 const introScreen = document.querySelector('#introScreen');
-const challengeBox = document.querySelector('#challengeBox');
 const finalScreen = document.querySelector('#finalScreen');
 const wavyQuoteMount = document.querySelector('#wavyQuoteMount');
+const gestureBanner = document.querySelector('#gestureBanner');
+const bannerTitle = document.querySelector('#bannerTitle');
+const bannerQuote = document.querySelector('#bannerQuote');
+const nextGestureHint = document.querySelector('#nextGestureHint');
+const doublePinchNote = document.querySelector('#doublePinchNote');
+
 const dotsEl = document.querySelector('#dots');
+const sideHeartsEl = document.querySelector('#sideHearts');
+const sideTrackingEl = document.querySelector('#sideTracking');
+const sideGestureEl = document.querySelector('#sideGesture');
+
 const viewfinder = document.querySelector('#viewfinder');
 const cornerTR = document.querySelector('#cornerTR');
 const cornerBL = document.querySelector('#cornerBL');
 const camHud = document.querySelector('#camHud');
 const hudMode = document.querySelector('#hudMode');
 const hudTimestamp = document.querySelector('#hudTimestamp');
-
-const dialogStep = document.querySelector('#dialogStep');
-const dialogEmoji = document.querySelector('#dialogEmoji');
-const dialogTitle = document.querySelector('#dialogTitle');
-const dialogQuote = document.querySelector('#dialogQuote');
-const dialogStatus = document.querySelector('#dialogStatus');
+const cameraBody = document.querySelector('#cameraBody');
+const sideTrackingBox = document.querySelector('#sideTrackingBox');
 
 let currentIndex = 0;
 let trackingStarted = false;
@@ -140,16 +270,35 @@ const REQUIRED_HOLD_FRAMES = 16;
 let completed = false;
 let lastHandPos = null;
 let tickClock = null;
-let typewriterTimeout = null;
 let lastPinchDropTime = 0;
-const PINCH_DROP_COOLDOWN = 700;
+const PINCH_DROP_COOLDOWN = 900;
+let lastFistCelebTime = 0;
+const FIST_CELEB_COOLDOWN = 800;
+let lastDoublePinchTime = 0;
+const DOUBLE_PINCH_COOLDOWN = 1200;
+let doublePinchNoteTimer = null;
 
+let currentHeldGesture = null;
+
+// Build the 7 Press Start 2P hearts in BOTH top HUD and right tracking box
 CHALLENGES.forEach(() => {
-    const h = document.createElement('span');
-    h.className = 'dot';
-    h.textContent = '♥';
-    dotsEl.appendChild(h);
+    const topH = document.createElement('span');
+    topH.className = 'dot';
+    topH.textContent = '♥';
+    dotsEl.appendChild(topH);
+
+    const sideH = document.createElement('span');
+    sideH.className = 'dot';
+    sideH.textContent = '♥';
+    sideHeartsEl.appendChild(sideH);
 });
+
+function markHeartDone(idx) {
+    const topDot = dotsEl.children[idx];
+    if (topDot) topDot.classList.add('done');
+    const sideDot = sideHeartsEl.children[idx];
+    if (sideDot) sideDot.classList.add('done');
+}
 
 function makeWavyText(text) {
     const wrapper = document.createElement('span');
@@ -164,55 +313,127 @@ function makeWavyText(text) {
     return wrapper;
 }
 
-function typewriterQuote(text, speed = 28) {
-    if (typewriterTimeout) clearTimeout(typewriterTimeout);
-    dialogQuote.classList.remove('done');
-    dialogQuote.textContent = '';
-    let i = 0;
+function showFloatingBanner(challenge) {
+    bannerTitle.textContent = challenge.bannerTitle;
+    bannerQuote.textContent = challenge.quote;
+    gestureBanner.classList.add('active');
+}
 
-    function typeNext() {
-        if (i <= text.length) {
-            dialogQuote.textContent = text.slice(0, i);
-            i++;
-            typewriterTimeout = setTimeout(typeNext, speed);
-        } else {
-            dialogQuote.classList.add('done');
-        }
+function clearFloatingBanner() {
+    gestureBanner.classList.remove('active');
+}
+
+function updateNextGestureHint() {
+    if (!nextGestureHint) return;
+    if (completed || currentIndex >= CHALLENGES.length) {
+        nextGestureHint.classList.add('hidden');
+        return;
     }
-    typeNext();
+    const next = CHALLENGES[currentIndex];
+    nextGestureHint.textContent = `NEXT: ${next.emoji} ${next.title} — ${next.hint}`;
 }
 
-function updateChallengeUI() {
-    const c = CHALLENGES[currentIndex];
-    if (!c) return;
+function triggerFistCelebration() {
+    if (cameraFx) cameraFx.triggerFlash();
 
-    dialogStep.textContent = `GESTURE ${currentIndex + 1} / ${CHALLENGES.length}`;
-    dialogEmoji.textContent = c.emoji;
-    dialogTitle.textContent = c.title;
+    if (window._celebration) {
+        const spots = [
+            { x: -4.2, y: 2.6, color: 0xffd166, count: 44 },
+            { x: 0, y: 3.1, color: 0xff4d6d, count: 52 },
+            { x: 4.2, y: 2.4, color: 0x06d6a0, count: 44 },
+            { x: -2.4, y: 0.9, color: 0x00e5ff, count: 38 },
+            { x: 2.5, y: 1.0, color: 0xc77dff, count: 38 }
+        ];
+        spots.forEach((s, idx) => {
+            setTimeout(() => {
+                if (window._celebration) {
+                    window._celebration.burst(s.x, s.y, 0, s.color, s.count);
+                }
+            }, idx * 80);
+        });
+    }
 
-    gsap.fromTo(challengeBox,
-        { opacity: 0, y: 16, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'power3.out' }
-    );
-
-    typewriterQuote(c.quote);
-    dialogStatus.textContent = 'SHOW YOUR HAND';
-    holdFrames = 0;
+    if (handEffects) {
+        handEffects.dropCrystalsAndSprinkles(lastHandPos);
+        const W = fxCanvas.width;
+        const H = fxCanvas.height;
+        handEffects.spawnConfettiPoppers(W * 0.25, H * 0.65);
+        handEffects.spawnConfettiPoppers(W * 0.75, H * 0.65);
+        handEffects.spawnSparkles(W * 0.5, H * 0.42, 24, '#ffd166');
+    }
 }
 
-function markDotDone(idx) {
-    const dot = dotsEl.children[idx];
-    if (dot) dot.classList.add('done');
+function triggerDoublePinchCelebration() {
+    if (cameraFx) {
+        cameraFx.triggerFlash();
+        setTimeout(() => {
+            if (cameraFx) cameraFx.triggerFlash();
+        }, 260);
+    }
+
+    if (window._celebration) {
+        const spots = [
+            { x: -5.2, y: 2.8, color: 0xffd166, count: 54 },
+            { x: -2.2, y: 3.4, color: 0xff4d6d, count: 56 },
+            { x: 0.4, y: 2.1, color: 0xff8c00, count: 60 },
+            { x: 3.0, y: 3.2, color: 0x00e5ff, count: 56 },
+            { x: 5.4, y: 2.4, color: 0xff85a2, count: 54 },
+            { x: -3.6, y: 0.6, color: 0x00e5ff, count: 48 },
+            { x: 0.0, y: 0.4, color: 0xffd166, count: 64 },
+            { x: 3.8, y: 0.7, color: 0xff6b35, count: 50 }
+        ];
+        spots.forEach((s, idx) => {
+            setTimeout(() => {
+                if (window._celebration) {
+                    window._celebration.burst(s.x, s.y, 0, s.color, s.count);
+                }
+            }, idx * 75);
+        });
+    }
+
+    if (handEffects) {
+        handEffects.dropCrystalsAndSprinkles(lastHandPos);
+        const W = fxCanvas.width;
+        const H = fxCanvas.height;
+        handEffects.spawnConfettiPoppers(W * 0.18, H * 0.68);
+        handEffects.spawnConfettiPoppers(W * 0.5, H * 0.62);
+        handEffects.spawnConfettiPoppers(W * 0.82, H * 0.68);
+        handEffects.spawnSparkles(W * 0.35, H * 0.36, 22, '#ffd166');
+        handEffects.spawnSparkles(W * 0.65, H * 0.36, 22, '#ff8c00');
+        handEffects.spawnSparkles(W * 0.5, H * 0.28, 22, '#00e5ff');
+    }
+
+    if (doublePinchNote) {
+        doublePinchNote.classList.add('visible');
+        if (doublePinchNoteTimer) clearTimeout(doublePinchNoteTimer);
+        doublePinchNoteTimer = setTimeout(() => {
+            doublePinchNote.classList.remove('visible');
+        }, 3000);
+    }
 }
 
 function handleFrame(data) {
+    if (sideTrackingEl) {
+        sideTrackingEl.textContent = data.detected ? 'ACTIVE' : 'SEARCHING';
+    }
+    if (sideGestureEl) {
+        sideGestureEl.textContent = data.doublePinch ? 'DOUBLE PINCH' : (data.gesture || 'NONE');
+    }
+
     if (data.detected && data.position) {
         lastHandPos = data.position;
     }
 
-    // FINAL SCREEN: Pinch drops crystals + sprinkles all over screen
+    // FINAL PAGE: Double pinch = massive Diwali celebration; single pinch = crystals/sprinkles; fist = party celebration
     if (completed) {
         const now = performance.now();
+        if (data.doublePinch) {
+            if (now - lastDoublePinchTime > DOUBLE_PINCH_COOLDOWN) {
+                lastDoublePinchTime = now;
+                triggerDoublePinchCelebration();
+            }
+            return;
+        }
         if (
             data.detected &&
             data.gesture === 'PINCH' &&
@@ -220,59 +441,83 @@ function handleFrame(data) {
         ) {
             lastPinchDropTime = now;
             if (handEffects) handEffects.dropCrystalsAndSprinkles(lastHandPos);
-            if (cameraFx) cameraFx.triggerFlash();
+        } else if (
+            data.detected &&
+            data.gesture === 'FIST' &&
+            now - lastFistCelebTime > FIST_CELEB_COOLDOWN
+        ) {
+            lastFistCelebTime = now;
+            triggerFistCelebration();
+        }
+        return;
+    }
+
+    // During challenge: if user drops gesture, clear banner & effects immediately
+    if (!data.detected || data.gesture === 'NONE' || data.gesture === 'INDEX' || data.gesture === 'FIST') {
+        if (currentHeldGesture !== null) {
+            currentHeldGesture = null;
+            clearFloatingBanner();
+            if (handEffects) handEffects.clearAll();
+            if (cameraFx) cameraFx.clearCrack();
         }
         return;
     }
 
     const target = CHALLENGES[currentIndex];
-    if (!data.detected) {
-        dialogStatus.textContent = 'SHOW YOUR HAND';
-        holdFrames = 0;
-        return;
-    }
+    if (!target) return;
 
+    // If user is holding a gesture that matches the current challenge
     if (data.gesture === target.id) {
+        currentHeldGesture = target.id;
         holdFrames++;
-        const pct = Math.min(100, Math.round((holdFrames / REQUIRED_HOLD_FRAMES) * 100));
-        dialogStatus.textContent = `HOLD STEADY... ${pct}%`;
+
+        // Trigger floating text + effect as soon as they hold it
+        if (holdFrames === 1) {
+            showFloatingBanner(target);
+            if (cameraFx) {
+                cameraFx.triggerFlash();
+                if (target.id === 'CHEF_KISS') cameraFx.crackLens();
+            }
+            if (handEffects) {
+                handEffects.trigger(target.id, lastHandPos);
+            }
+        }
 
         if (holdFrames >= REQUIRED_HOLD_FRAMES) {
-            markDotDone(currentIndex);
-            if (cameraFx) cameraFx.triggerFlash();
-
-            if (target.id === 'CHEF_KISS' && cameraFx) {
-                cameraFx.crackLens();
-            }
-
-            if (handEffects) handEffects.trigger(target.id, lastHandPos, target.emoji);
-
-            gsap.fromTo(challengeBox,
-                { scale: 1 },
-                { scale: 1.04, duration: 0.14, yoyo: true, repeat: 1 }
-            );
-
+            markHeartDone(currentIndex);
             currentIndex++;
+            holdFrames = 0;
+
             if (currentIndex >= CHALLENGES.length) {
                 startFinalSequence();
             } else {
-                setTimeout(updateChallengeUI, 450);
+                currentHeldGesture = null;
+                updateNextGestureHint();
             }
         }
     } else {
+        // They dropped the needed gesture -> banner & effects leave automatically
+        if (currentHeldGesture !== null) {
+            currentHeldGesture = null;
+            clearFloatingBanner();
+            if (handEffects) handEffects.clearAll();
+            if (cameraFx) cameraFx.clearCrack();
+        }
         holdFrames = 0;
-        dialogStatus.textContent = `DETECTED: ${data.gesture} — NEED ${target.id}`;
     }
 }
 
 function startFinalSequence() {
     completed = true;
-    challengeBox.classList.add('hidden');
+    currentHeldGesture = null;
+    clearFloatingBanner();
+    updateNextGestureHint();
+    if (handEffects) handEffects.clearAll();
+    if (cameraFx) cameraFx.clearCrack();
 
-    // Mount the wavy final quote card
     wavyQuoteMount.innerHTML = '';
     wavyQuoteMount.appendChild(
-        makeWavyText('“New year. Same unhinged energy Go make it count.”')
+        makeWavyText('New year.  Same unhinged energy.   Go make it count.')
     );
 
     finalScreen.classList.remove('hidden');
@@ -281,12 +526,10 @@ function startFinalSequence() {
         { opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out' }
     );
 
-    // Start firecrackers
     if (!window._celebration) {
         window._celebration = new FinalCelebration();
     }
 
-    // Immediate celebratory crystal + sprinkle shower on reveal
     if (handEffects) {
         handEffects.dropCrystalsAndSprinkles(lastHandPos);
     }
@@ -318,7 +561,10 @@ document.querySelector('#startBtn').addEventListener('click', async () => {
         camHud.classList.remove('hidden');
         hudMode.classList.remove('hidden');
         hudTimestamp.classList.remove('hidden');
-        challengeBox.classList.remove('hidden');
+        cameraBody.classList.remove('hidden');
+        sideTrackingBox.classList.remove('hidden');
+        updateNextGestureHint();
+        nextGestureHint.classList.remove('hidden');
 
         let lastFxTime = performance.now();
         function fxLoop() {
@@ -340,8 +586,6 @@ document.querySelector('#startBtn').addEventListener('click', async () => {
             hudTimestamp.textContent = `DEC 31 2026  ${hh}:${mm}:${ss}`;
         }, 1000);
 
-        updateChallengeUI();
-
         await startHandTracking(video, handCanvas, handleFrame);
         trackingStarted = true;
     } catch (err) {
@@ -356,17 +600,7 @@ document.querySelector('#replayBtn').addEventListener('click', () => {
     window.location.reload();
 });
 
-/* TEST SHORTCUT: Press F to jump straight to Final 2027 page */
-window.addEventListener('keydown', (e) => {
-    if (e.key.toLowerCase() === 'f' && !completed) {
-        introScreen.classList.add('hidden');
-        challengeBox.classList.add('hidden');
-        startFinalSequence();
-    }
-});
-
 window.addEventListener('beforeunload', () => {
     if (cameraStream) cameraStream.getTracks().forEach(t => t.stop());
     if (tickClock) clearInterval(tickClock);
-    if (typewriterTimeout) clearTimeout(typewriterTimeout);
 });

@@ -45,6 +45,8 @@ export function recognizeGesture(hand) {
         return wristToThumb > palm * 0.80 ? "L_SIGN" : "INDEX";
     }
 
+    if (count === 0) return "FIST";
+
     return "NONE";
 }
 
