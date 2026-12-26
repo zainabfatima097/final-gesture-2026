@@ -222,7 +222,7 @@ document.querySelector('#app').innerHTML = `
 
     <!-- FINAL 2027 SCREEN -->
     <section class="final-screen hidden" id="finalScreen">
-        <div class="double-pinch-note" id="doublePinchNote">💖 ngl, clock it with both hands is my fav gesture of all ✨</div>
+        <div class="double-pinch-note" id="doublePinchNote">💖 ngl, clock it is my fav gesture of all ✨</div>
         <div class="final-welcome-tag">WELCOME TO 2027 ✨</div>
         <div class="final-quote-slide">
             <div id="wavyQuoteMount"></div>
